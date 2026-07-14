@@ -1,0 +1,25 @@
+[Unit]
+Description=God's Eye defensive console
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/gods-eye
+EnvironmentFile=/opt/gods-eye/.env
+ExecStart=/usr/bin/node /opt/gods-eye/server.mjs
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/gods-eye/data /opt/gods-eye/uploads
+
+[Install]
+WantedBy=multi-user.target
